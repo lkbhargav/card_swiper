@@ -29,7 +29,7 @@ class MyApp extends StatelessWidget {
       theme: ThemeData.light(),
       home: const MyHomePage(title: 'Flutter Swiper'),
       routes: {
-        '/example01': (context) => const ExampleHorizontal(),
+        '/example01': (context) => ExampleHorizontal(),
         '/example02': (context) => const ExampleVertical(),
         '/example03': (context) => const ExampleFraction(),
         '/example04': (context) => const ExampleCustomPagination(),
@@ -114,10 +114,19 @@ const List<String> titles = [
 ];
 
 class ExampleHorizontal extends StatelessWidget {
-  const ExampleHorizontal({Key? key}) : super(key: key);
+  ExampleHorizontal({Key? key}) : super(key: key);
+
+  SwiperController _controller = SwiperController();
 
   @override
   Widget build(BuildContext context) {
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      // This runs after the first build
+      print("Widget loaded!");
+      await _controller.move(1, animation: false);
+      // You can call providers, show dialogs, etc. here
+    });
+
     return Scaffold(
       appBar: AppBar(
         title: const Text('ExampleHorizontal'),
@@ -131,10 +140,11 @@ class ExampleHorizontal extends StatelessWidget {
           );
         },
         indicatorLayout: PageIndicatorLayout.COLOR,
-        autoplay: true,
+        // autoplay: true,
         itemCount: images.length,
         pagination: const SwiperPagination(),
         control: const SwiperControl(),
+        controller: _controller,
       ),
     );
   }
